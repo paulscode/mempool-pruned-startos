@@ -1,13 +1,13 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-const notes = `Stopping, updating and restarting Mempool can no longer be held up by a status check that never finishes.
+const notes = `BTCB2 prices come from NonKYC.
 
-A check still unanswered after a minute now says so, and no longer keeps the service from stopping. The same problem made Bitcoin Knots (BLAKE2b) Companion updates hang at "Installing 80%" before its 29.5.0:1.
+The Neoxa exchange was breached and has closed. On the BLAKE2b chain, Mempool read BTCB2's fiat price and its price history from Neoxa, so it had no new BTCB2 prices. It now reads NonKYC's BTCB2/USDT market (USDT taken as a dollar), with CoinCodex's price standing in while NonKYC can't be read. Hours missing from the price history are filled in from NonKYC's hourly prices; prices already recorded are kept.
 
-Nothing you have set changes, and no reindex is needed.`
+On the SHA256 chain nothing changes. Nothing you have set changes, and no reindex is needed.`
 
 export const current = VersionInfo.of({
-  version: '3.3.2:3',
+  version: '3.3.2:4',
   releaseNotes: {
     en_US: notes,
     es_ES: notes,
@@ -16,7 +16,7 @@ export const current = VersionInfo.of({
     fr_FR: notes,
   },
   migrations: {
-    // Nothing to migrate: only how the health checks are run changed.
+    // Nothing to migrate: only the backend image changed.
     up: async ({ effects }) => {},
     down: IMPOSSIBLE,
   },
