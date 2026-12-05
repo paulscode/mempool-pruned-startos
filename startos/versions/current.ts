@@ -1,13 +1,17 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
-const notes = `BTCB2 prices come from NonKYC again.
+const notes = `On a pruned Bitcoin Knots (BLAKE2b) node, indexing past blocks no longer stops at the first pruned block after the chain split. Those blocks have a longer header, which the block reader did not expect. Reported by dskudi.
 
-NonKYC renamed the coin's ticker from BTCB2 to XBT on 2026-12-01, and its BTCB2/USDT market stopped answering, so on the BLAKE2b chain Mempool's BTCB2 prices came from CoinCodex alone and the price history got no new hours. It now reads NonKYC's XBT/USDT market, and only while NonKYC names that market Bitcoin Blake2B, so a ticker later given to another coin is never read as this one. NonKYC kept the market's history under the new name, so hours missed since the rename are filled in.
+The difficulty adjustment and its timing are now read from block headers, which your node keeps for every block, rather than from whole blocks. On a pruned node that saves fetching two old blocks from peers at every start and one more with every new block. Suggested by dskudi.
 
-On the SHA256 chain nothing changes. Nothing you have set changes, and no reindex is needed.`
+The transaction tool that fills in a PSBT's parent transactions now refuses malformed input and PSBTs with more than 100 inputs, from upstream Mempool. On a pruned node each input could otherwise mean a block fetched from peers.
+
+Backend libraries updated: express 4.22.3, bitcoinjs-lib 6.1.10, ws 8.23.1.
+
+Nothing you have set changes, and no reindex is needed.`
 
 export const current = VersionInfo.of({
-  version: '3.3.2:5',
+  version: '3.3.2:6',
   releaseNotes: {
     en_US: notes,
     es_ES: notes,
@@ -16,7 +20,7 @@ export const current = VersionInfo.of({
     fr_FR: notes,
   },
   migrations: {
-    // Nothing to migrate: only the backend image changed.
+    // Nothing to migrate: only the images changed.
     up: async ({ effects }) => {},
     down: IMPOSSIBLE,
   },

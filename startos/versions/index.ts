@@ -15,6 +15,7 @@ import { v_3_3_2_1 } from './v3.3.2_1'
 import { v_3_3_2_2 } from './v3.3.2_2'
 import { v_3_3_2_3 } from './v3.3.2_3'
 import { v_3_3_2_4 } from './v3.3.2_4'
+import { v_3_3_2_5 } from './v3.3.2_5'
 
 export const versionGraph = VersionGraph.of({
   current,
@@ -34,5 +35,6 @@ export const versionGraph = VersionGraph.of({
     v_3_3_2_2,
     v_3_3_2_3,
     v_3_3_2_4,
+    v_3_3_2_5,
   ],
 })
